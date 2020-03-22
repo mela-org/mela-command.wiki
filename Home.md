@@ -6,9 +6,9 @@ See the sidebar for reference.
 
 ## Getting Started
 
-[Setup](wiki/Setup)
+[Setup](Setup)
 
-[Quick Start]()
+[Quick Start](Quick_Start)
 
 ## Learn
 

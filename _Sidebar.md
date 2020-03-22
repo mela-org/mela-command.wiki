@@ -1,9 +1,9 @@
-**[Home](wiki/Home)**
+**[Home](Home)**
 
 ### Guides
 
 - [Setup]()
-- [Quick Start](wiki/Quick_Start)
+- [Quick Start](Quick_Start)
 - [Core Framework Guide]()
 - [Bind Framework Guide]()
 - [Guice Guide]()
@@ -12,7 +12,7 @@
 
 - [Motivation]()
 - [Principles]()
-- [Structure](wiki/Structure)
+- [Structure](Structure)
 
 ### Core Framework
 

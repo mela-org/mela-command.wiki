@@ -1,6 +1,6 @@
-After having added the [necessary dependencies](wiki/Setup) you're ready to use *mela-command*.
+After having added the [necessary dependencies](Setup) you're ready to use *mela-command*.
 
-As explained in the [project structure](wiki/Structure), you can write commands in two different ways. This page has a quick start for both of them.
+As explained in the [project structure](Structure), you can write commands in two different ways. This page has a quick start for both of them.
 
 # Core Commands
 
