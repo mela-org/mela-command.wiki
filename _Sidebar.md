@@ -1,7 +1,7 @@
 ### Guides
 - [Setup]()
-- [Core Framework Guide]()
-- [Bind Framework Guide]()
+- [Quick Start]()
+- [Framework Guide]()
 - [Guice Guide]()
 
 ### Project
