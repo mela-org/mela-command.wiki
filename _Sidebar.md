@@ -37,4 +37,4 @@
 - Using Guice
   - [Default Bindings]()
   - [CommandBinder]()
-  - [Bind Framework + Guice]()
+  - [Bind Framework]()
