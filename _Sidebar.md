@@ -1,16 +1,23 @@
+# Guides
+- [Setup]()
+- [Core Framework Guide]()
+- [Bind Framework Guide]()
+- [Guice Guide]()
+
+# Project
 - [Motivation]()
 - [Principles]()
-- [Project Structure]()
-- Core Framework
-  - [Introduction]()
+- [Structure]()
+
+# Core Framework
   - [Command Implementation]()
   - [Command Groups]()
   - [Dispatching Commands]()
   - [Command Contexts]()
   - [Argument Parsing]()
   - [Compile API]()
-- Bind Framework
-  - [Introduction]()
+
+# Bind Framework
   - [Declaration Semantics]()
   - Bindings
     - [ArgumentMappers]()
@@ -18,7 +25,8 @@
     - [CommandInterceptors]()
     - [ExceptionHandlers]()
     - [ArgumentMapperProviders]()
-- Bind Framework Standard Library
+
+# Bind Framework Standard Library
   - [Overview]()
   - Mapper Bindings 
     - [Characters, Strings, Booleans]()
@@ -34,7 +42,8 @@
     - [@Rest]()
     - [@Maybe and @Default]()
     - [@Range and @Match]()
-- Using Guice
+
+# Guice Integration
   - [Default Bindings]()
   - [CommandBinder]()
   - [Bind Framework]()
