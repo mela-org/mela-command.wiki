@@ -10,40 +10,41 @@
 - [Structure]()
 
 ### Core Framework
-  - [Command Implementation]()
-  - [Command Groups]()
-  - [Dispatching Commands]()
-  - [Command Contexts]()
-  - [Argument Parsing]()
-  - [Compile API]()
+- [Command Implementation]()
+- [Command Groups]()
+- [Dispatching Commands]()
+- [Command Contexts]()
+- [Argument Parsing]()
+- [Compile API]()
 
 ### Bind Framework
-  - [Declaration Semantics]()
-  - Bindings
-    - [ArgumentMappers]()
-    - [MappingInterceptors]()
-    - [CommandInterceptors]()
-    - [ExceptionHandlers]()
-    - [ArgumentMapperProviders]()
+- [Declaration Semantics]()
+- [Mapping Process]()
+- Bindings
+  - [ArgumentMappers]()
+  - [MappingInterceptors]()
+  - [CommandInterceptors]()
+  - [ExceptionHandlers]()
+  - [ArgumentMapperProviders]()
 
 ### Bind Framework Standard Library
-  - [Overview]()
-  - Mapper Bindings 
-    - [Characters, Strings, Booleans]()
-    - [Numbers]()
-    - [Collections and Arrays]()
-    - [Maps]()
-    - [Optionals]()
-    - [CommandContext and Raw Arguments]()
-    - [CommandInput]()
-  - Mapping Interceptor Bindings
-    - [@Context]()
-    - [@Flag]()
-    - [@Rest]()
-    - [@Maybe and @Default]()
-    - [@Range and @Match]()
+- [Overview]()
+- Mapper Bindings 
+  - [Characters, Strings, Booleans]()
+  - [Numbers]()
+  - [Collections and Arrays]()
+  - [Maps]()
+  - [Optionals]()
+  - [CommandContext and Raw Arguments]()
+  - [CommandInput]()
+- Mapping Interceptor Bindings
+  - [@Context]()
+  - [@Flag]()
+  - [@Rest]()
+  - [@Maybe and @Default]()
+  - [@Range and @Match]()
 
 ### Guice Integration
-  - [Default Bindings]()
-  - [CommandBinder]()
-  - [Bind Framework]()
+- [Default Bindings]()
+- [CommandBinder]()
+- [Bind Framework]()
