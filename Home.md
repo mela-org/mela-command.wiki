@@ -1,16 +1,22 @@
 # **Welcome to the *mela-command* wiki!**
 
-Learn more about the project here.
+*mela-command* is a general purpose command parsing framework for Java. It is lightweight and concise. It provides a minimal API to extend its core as well as the so-called bind framework to write commands in a declarative and aspect-oriented way.
 
-See the sidebar for reference.
+Also, the entire project is made to be compatible with Guice and has components that make the use of it very simple.
+
+Start reading about the project here or see the sidebar for reference.
 
 ## Getting Started
+
+[Motivation](Motivation)
 
 [Setup](Setup)
 
 [Quick Start](Quick_Start)
 
 ## Learn
+
+[Project Structure](Structure)
 
 [Core Framework Guide]()
 
@@ -19,5 +25,3 @@ See the sidebar for reference.
 [Bind Framework Standard Library Documentation]()
 
 [Guice Guide]()
-
-
