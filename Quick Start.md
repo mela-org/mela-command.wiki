@@ -12,16 +12,16 @@ As an example, here is a command that takes one argument and "greets" it on the 
 
 ```java
 import io.github.mela.command.core.*;
-import com.google.common.collect.ImmutableSet;
+import java.util.Arrays;
 
 public class GreetCommand extends CommandCallableAdapter {
 
   public GreetCommand() {
     super(
-      ImmutableSet.of("greet", "g"),   // labels (to identify the command)
+      Arrays.asList("greet", "g"),     // labels (to identify the command)
       "Greets someone or something",   // Description   
       "Try \"greet Johnny\"!",         // Help message  
-       "[greet|g] <subject>"            // Usage
+       "[greet|g] <subject>"           // Usage
     );
   }
 
@@ -104,7 +104,7 @@ As a quick start for the bind framework and its standard library, let's create a
 To create commands, no inheritance or interface implementation is needed; just an annotated instance method.
 
 ```java
-import io.github.mela.command.bind.provided.interceptors.Default;
+import io.github.mela.command.provided.interceptors.Default;
 
 public class GreetCommand {
 
@@ -141,7 +141,7 @@ Apart from that, everything remains the same:
 ```java
 import io.github.mela.command.core.*;
 import io.github.mela.command.bind.*;
-import io.github.mela.command.bind.provided.ProvidedBindings;
+import io.github.mela.command.provided.ProvidedBindings;
 
 public class Main {
 
