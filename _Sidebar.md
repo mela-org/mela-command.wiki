@@ -27,6 +27,7 @@
 
 - [Declaration Semantics]()
 - [Mapping Process]()
+- [Writing Bind Libraries]()
 - Bindings
   - [ArgumentMappers]()
   - [MappingInterceptors]()
