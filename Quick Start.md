@@ -6,8 +6,6 @@ As explained in the [project structure](Structure), you can write commands in tw
 
 [Core Framework Guide]()
 
-
-
 To write commands using the core framework, your classes must implement the `CommandCallable` interface. In most cases, it is convenient to extend the `CommandCallableAdapter` class, as it already implements the various getter methods of `CommandCallable`.
 
 As an example, here is a command that takes one argument and "greets" it on the console:
@@ -17,7 +15,7 @@ import io.github.mela.command.core.*;
 import com.google.common.collect.ImmutableSet;
 
 public class GreetCommand extends CommandCallableAdapter {
-    
+
   public GreetCommand() {
     super(
       ImmutableSet.of("greet", "g"),   // labels (to identify the command)
@@ -26,7 +24,7 @@ public class GreetCommand extends CommandCallableAdapter {
        "[greet|g] <subject>"            // Usage
     );
   }
-    
+
   @Override 
   public void call(CommandArguments arguments, CommandContext context) {
     System.out.printf("Hello, %s.%n", arguments.hasNext() ? arguments.nextString() : "world");
@@ -39,7 +37,7 @@ Now, you need to create a `CommandGroup`. This can be done with an `ImmutableGro
 ```java
 CommandGroup root = ImmutableGroup.builder()
     .add(new GreetCommand())
-    .build();        .
+    .build();        .
 ```
 
 Finally, to actually execute commands, you need an instance of a `CommandDispatcher`. The core module provides a default implementation called `DefaultDispatcher`.
@@ -60,7 +58,7 @@ import io.github.mela.command.core.*;
 public class Main {
 
   private static CommandDispatcher dispatcher;
-  
+
   public static void main(String[] args) {
     CommandGroup root = ImmutableGroup.builder()
         .add(new GreetCommand())
@@ -73,7 +71,7 @@ public class Main {
     // Even mela can't fix your typos
     dispatch("freet mela");
   }
-  
+
   private static void dispatch(String input) {
     System.out.printf("Dispatching \"%s\"...%n", input);
     boolean result = dispatcher.dispatch(input, CommandContext.create());
@@ -85,7 +83,7 @@ public class Main {
 Output:
 
 ```java
-Dispatching "greet    user    "...
+Dispatching "g    user    "...
 Hello, user.
 Result: true
 
@@ -101,8 +99,6 @@ Result: false
 
 [Bind Framework Guide]()
 
-
-
 As a quick start for the bind framework and its standard library, let's create an equivalent of the quick start above.
 
 To create commands, no inheritance or interface implementation is needed; just an annotated instance method.
@@ -111,7 +107,7 @@ To create commands, no inheritance or interface implementation is needed; just a
 import io.github.mela.command.bind.provided.interceptors.Default;
 
 public class GreetCommand {
-    
+
   // This annotation takes the same data as the constructor of CommandCallableAdapter
   @Command(
     labels = {"greet", "g"},
@@ -150,7 +146,7 @@ import io.github.mela.command.bind.provided.ProvidedBindings;
 public class Main {
 
   private static CommandDispatcher dispatcher;
- 
+
   public static void main(String[] args) {
     CommandBindings bindings = ProvidedBindings.createBuilder().build() // std lib (provided) bindings
     CommandCompiler compiler = MethodHandleCompiler.withBindings(bindings);
@@ -159,13 +155,13 @@ public class Main {
         .compile(compiler);
     dispatcher = DefaultDispatcher.create(root);
     // Irrelevant whitespace is ignored
-    dispatch("g user ");
+    dispatch("g    user    ");
     // Command labels are case insensitive
     dispatch("grEEt");
     // Even mela can't fix your typos
     dispatch("freet mela");
   }
-   
+
   private static void dispatch(String input) {
     System.out.printf("Dispatching \"%s\"...%n", input);
     boolean result = dispatcher.dispatch(input, CommandContext.create());
@@ -177,7 +173,7 @@ public class Main {
 Output:
 
 ```
-Dispatching "greet user "...
+Dispatching "g    user    "...
 Hello, user.
 Result: true
 
