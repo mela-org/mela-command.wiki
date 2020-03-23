@@ -6,6 +6,8 @@ Also, the entire project is made to be compatible with Guice and has components 
 
 Start reading about the project here or see the sidebar for reference.
 
+**Mela is currently neither stable nor complete nor fully documented!**
+
 ## Getting Started
 
 [Motivation](Motivation)

@@ -90,10 +90,4 @@ The Guice components do not have an own module, instead they are silently intert
 
 The usage of Guice in general is encouraged.
 
-**Use the Guice components if you use Guice anyway. *especially* if you use the bind framework**
-
-
-
-
-
-
+**Use the Guice components if you use Guice anyway, *especially* if you use the bind framework.**
