@@ -34,8 +34,38 @@ Everything except 3. pollutes our command methods and we want to be able to move
 
 ## What *mela-command* does
 
-*mela-command*, at its core, is a more sophisticated, yet still considerably traditional, general purpose version of the many other command frameworks out there. The difference lies in what it provides on top of this core.
+*mela-command*, at its core, is a more sophisticated and simple, yet still considerably traditional, general purpose variant of the many other command frameworks out there. The difference lies in what it provides on top of this core.
 
 The bind framework is a precise implementation of the solution described above. In an [aspect-oriented way](https://en.wikipedia.org/wiki/Aspect-oriented_programming), command methods only contain the logic and every other stage is moved to reusable classes and interfaces that are handled by the framework through [Inversion of Control](https://en.wikipedia.org/wiki/Inversion_of_control).
 
 [Bind Framework Guide]()
+
+## Why not any of the other frameworks?
+
+As hinted at in the [readme](../blob/tree/master/README.md), the two major frameworks that have tried similar things as *mela-command* are sk89q's [Intake](https://github.com/EngineHub/Intake) and aikar's [commands](https://github.com/aikar/commands). 
+
+Intake was originally supposed to be the basis of *mela-command*, until it was decided to be rewritten, for a few reasons:
+
+- Intake is quite old and its last commits were made a long time ago.
+
+- The framework imitates Guice's API, but doesn't actually have a proper Guice integration, which makes it annoying to use in combination with Guice.
+
+- Despite a number of Intake's features and mechanisms made it into the bind framework, they are rather limited overall. Many of the features that are completely customisable and part of the standard library in *mela-command* are either built-in for Intake, i.e. unchangeable, or missing entirely.
+
+- Although Intake's code base is around the size of *mela-command*'s or even smaller, it's hard to see through, in my opinion and has made our attempts to modify it significantly harder.
+
+When I was made aware of aikar/commands (ACF), the development process of *mela-command* had already begun.
+
+While that framework does some things better, it lacks some other qualities that I am looking for.
+
+- It is the opposite of "simple and concise", one of *mela-command*'s main [principles](Principles). Its code base is large, there are many things that could be simplified and it has some bloated features built-in that *mela-command* leaves up to extensions, such as Command Completions or I18N. 
+
+- It has an own Dependency Injection framework that is part of its very core. While that doesn't make the framework incompatible with Guice, I think the general lack of modularisation does more harm than good.
+
+- While it is more flexible than Intake, it still doesn't get to *mela-command*'s flexibility and extensibility. It predefines its way of argument parsing as well as most of the things that are part of *mela-command*'s bind framework standard library. And although it has validation mechanisms for arguments, it lacks the amount of possibilities that *mela-command* provides via its interceptor interfaces.
+
+- 
+
+So, although ACF can be used for many of *mela-command*'s purposes, it goes in a very different direction in regards to project structure and mentality.
+
+If you prefer other frameworks or work on one of the mentioned ones yourself, please note that those criticisms are not made with malicious intents! Open source development, in my eyes, is not about competition or what's better than what, but about inspiration, cooperation and improvement for the common good.
