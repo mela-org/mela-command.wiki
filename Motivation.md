@@ -64,8 +64,6 @@ While that framework does some things better, it lacks some other qualities that
 
 - While it is more flexible than Intake, it still doesn't get to *mela-command*'s flexibility and extensibility. It predefines its way of argument parsing as well as most of the things that are part of *mela-command*'s bind framework standard library. And although it has validation mechanisms for arguments, it lacks the amount of possibilities that *mela-command* provides via its interceptor interfaces.
 
-- 
-
 So, although ACF can be used for many of *mela-command*'s purposes, it goes in a very different direction in regards to project structure and mentality.
 
 If you prefer other frameworks or work on one of the mentioned ones yourself, please note that those criticisms are not made with malicious intents! Open source development, in my eyes, is not about competition or what's better than what, but about inspiration, cooperation and improvement for the common good.
