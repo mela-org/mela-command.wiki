@@ -14,7 +14,7 @@ The project consists of multiple parts and user interfaces.
 
 ## Core
 
-[Core Framework Guide]()
+[Core Framework Guide](Core_Framework_Guide)
 
 The core framework is part of every *mela-command* project. It provides the basic interfaces and structures for any extension and further implementation and all other modules depend on it, but it can also be used directly.
 
