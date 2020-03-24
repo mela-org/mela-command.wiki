@@ -141,6 +141,31 @@ while (true) {
 }
 ```
 
+The dispatch method usually throws an exception if the input cannot be resolved to a command. Here, it is different, because any input can be resolved to the general help command, so no exception will be thrown. You will see why later.
 
+You may also notice that the method takes an additional argument: an instance of `CommandContext`. Let's talk about this parameter a bit more.
+
+### Command Contexts
+
+The `CommandContext` class is used to store arbitrary data that relates to command execution. Without it, *mela-command* wouldn't be generally applicable.
+
+The usefulness of command contexts is easier illustrated when considering usages of mela that relate to other frameworks. Consider a messenger bot that dispatches commands using *mela-command*.  There, the command context can be used to store the user who executed the command, the server and channel it was executed on and other things that are only implied by a command execution, but not actually provided as arguments. It's similar for Minecraft Spigot plugins: the context would typically contain the sender of the command.
+
+Furthermore, contexts are mutable, meaning that attributes can be added before and during the mapping process. This is mainly relevant when using the bind framework, but it also allows the dispatcher to put the parsed command input into the context, for example.
+
+In CLI applications, there is little to no context to worry about, especially in such a small application that doesn't interact with the system any more than printing results to the console. You can see a possible CLI usage of contexts in the [bind framework guide](Bind_Framework_Guide).
+
+But because `CommandContext` serves such an important role in *mela-command*, it should not be forgotten here. Fortunately, it's as simple as putting values in a map and moreover very convenient:
+
+```java
+CommandContext context = CommandContext.create();
+// most entries follow this recommended pattern: type of the value, generic key (mostly string), value
+context.put(int.class, "answer", 42); 
+// that makes it easy and type safe to retrieve values
+Optional<Integer> value = context.get(int.class, "answer"); // contexts return optionals!
+int answer = value.orElseThrow(AssertionError::new);
+```
+
+Internally, this type:key combination is realised using a composite key structure. You don't need to use those type-safe methods, as there is also `put(Object, Object)`, but the former is recommended, especially if the value is intended for users to retrieve.
 
 
