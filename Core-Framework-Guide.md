@@ -6,17 +6,17 @@ For this purpose, let's write a simple CLI application that has a few fun comman
 
 2. [Commands](#Commands)
 
-3. [Example CLI Commands](#Example_CLI_Commands)
+3. [Example CLI Commands](#Example-CLI-Commands)
 
-4. [CLI Command Loop](#CLI_Command_Loop)
+4. [CLI Command Loop](#CLI-Command-Loop)
 
 5. [Groups](#Groups)
 
 6. [Dispatching](#Dispatching)
 
-7. [Contexts](Contexts)
+7. [Contexts](#Contexts)
 
-8. [Example Commands Implementation](#Example_Commands_Implementation)
+8. [Example Commands Implementation](#Example-Commands-Implementation)
 
    1. [Leetify](#Leetify)
 
