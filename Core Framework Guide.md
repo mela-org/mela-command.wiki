@@ -35,22 +35,18 @@ In most cases, rather than implementing `CommandCallable` directly, it is more c
 For our CLI, here is a command that displays the version of our application:
 
 ```java
-public final class VersionCommand extends CommandCallableAdapter {
+public class VersionCommand extends CommandCallableAdapter {
 
   private static final String VERSION = "1.0.0";
 
   public VersionCommand() {
-    super(List.of("version", "v"), 
+    super(ImmutableList.of("version", "v"), 
         "Displays the version of the application", null, "\"version\" or \"v\"");
   }    
 
   @Override
   public void call(CommandArguments arguments, CommandContext context) {
-    if (arguments.hasNext()) {
-      System.err.println("This command takes no arguments!")
-    } else {
-      System.out.printf("Current version is: %s%n", VERSION);
-    }
+    System.out.printf("Current version is: %s%n", VERSION);
   } 
 }
 ```
@@ -73,6 +69,10 @@ The application should support the following commands:
 
 - `version` - displays the version of the application
 
+- `help <command>` - displays general help or information about a specific command
+
+- `exit` - exits the application
+
 - `fun` 
 
   - `randomise <text>` - randomises the characters in the middle of a word, e.g. "hello world" -> "hlelo wlord"
@@ -83,11 +83,9 @@ The application should support the following commands:
 
 - `util`
 
-  - `encode <text>` - "encodes" the given text in binary
+  - `encode <text>` - "encodes" the given ASCII text in binary
 
   - `decode <binary>` - "decodes" the given binary numbers to a string again 
-
-- `help <command>` - displays general help or information about a specific command. 
 
 We've already written the `version` command. Let's continue with the setup before writing any of the other commands.
 
@@ -138,6 +136,7 @@ HelpCommand helpCommand = new HelpCommand();
 CommandGroup root = ImmutableGroup.builder()
     .add(new VersionCommand()) // these commands are in the root group
     .add(helpCommand)
+    .add(new ExitCommand())
     .group("fun", "f") // any amount of names possible
       .add(new LeetifyCommand())
       .add(new RandomiseCommand())
@@ -217,39 +216,31 @@ Instead, let's pick the "leetify" command as an example of the trivial commands 
 
 ```java
 public class LeetifyCommand extends CommandCallableAdapter {
-  
+
   private static final Map<Character, Character> REPLACEMENTS = 
-      Map.of('e', '3', 'a', '4', 'l', '1', 'I', '1', 't', '7', 's', '5', 'g', '6', 'o', '0', 'b', '8');
-      
+      ImmutableMap.of('e', '3', 'a', '4', 's', '5', 'l', '1', 'o', '0');
+
   public LeetifyCommand() {
     super(
-      List.of("leetify", "leet"), 
-      "Leetifies the given text, e.g. \"hello world\" -> \"h3110 w0r1d\"",
-      "Type \"leetify\" and append your piece of text!", 
-      "leetify/leet <text>"
+        ImmutableList.of("leetify", "leet"), 
+        "Leetifies the given text, e.g. \"hello world\" -> \"h3110 w0r1d\"",
+        "Type \"leetify\" and append your piece of text!", 
+        "leetify/leet <text>"
     );
   }
-  
+
   @Override
   public void call(CommandArguments arguments, CommandContext context) {
-    if (!arguments.hasNext()) {
-      System.err.println("Please provide a piece of text to leetify");
-    } else {
-      String text = arguments.remaining();
-      char[] input = text.toCharArray();
-      StringBuilder leet = new StringBuilder();
-      for (char c : input) {
-        leet.append(REPLACEMENTS.getOrDefault(c, c));
-      }
-      System.out.println(leet);
+    while (arguments.hasNext()) {
+      char next = arguments.next();
+      System.out.print(REPLACEMENTS.getOrDefault(Character.toLowerCase(next), next));
     }
+    System.out.println();
   }
 }
 ```
 
-`CommandArguments#hasNext()` returns true if there are still arguments left. This does not include whitespace, because whitespace is trimmed at the beginning and after every major argument consumption, i.e. after calling `CommandArguments#nextString()` or something similar. In contrast to that, `CommandArguments#next()` does not skip whitespace. 
-
-The method `CommandArguments#remaining()` consumes all remaining characters of the arguments and returns them as a String. This is useful if there is only one argument like in this case. or if all arguments left should be combined.
+`CommandArguments#hasNext()` returns true if there are still arguments left. This does not include whitespace, because whitespace is trimmed at the beginning and after every major argument consumption, i.e. after calling `CommandArguments#nextString()` or something similar. In contrast to that, `CommandArguments#next()` does not skip whitespace. In  our case, this means that the String is echoed exactly the way it was put in, except that the leet characters are replaced.
 
 It's useful to know about the behaviour of `CommandArguments`. You can read more about it [here]().
 
@@ -261,26 +252,29 @@ And this is our help command:
 public class HelpCommand extends CommandCallableAdapter {
 
   private CommandGroup group;
-  
+
   public HelpCommand() {
     super(
-      List.of("help"),
-      "Displays general help or help for a command",
-      "Type \"help\" to see all available. Type \"help <command>\" to receive help for a specific command",
-      "help <command>"
-    )
+        ImmutableList.of("help"),
+        "Displays general help or help for a command",
+        "Type \"help\" to see all available commands. Type \"help <command>\""
+            + " to receive help for a specific command.",
+        "help <command>"
+    );
   }
-  
+
   @Override
-  public void call(CommandArguments arguments, CommandContext context) {
+  public void call(@Nonnull CommandArguments arguments, @Nonnull CommandContext context) {
     if (arguments.hasNext()) {
-      CommandInput helpInput = CommandInput.parse(arguments.remaining());
+      CommandInput helpInput = CommandInput.parse(group, arguments.remaining());
       CommandCallable command = helpInput.getCommand();
       if (command == null) {
-        System.err.println("Unknown command. Type \"help\" to see a list of commands.");
+        System.out.println("Unknown command. Type just \"help\" to see a list of commands.");
       } else {
-        System.out.printf("Information about command \"%s\":%nAliases: %s%nDescription: %s%nUsage: %s%n%s",
-            command.getPrimaryLabel(), command.getLabels(), command.getDescription(), command.getUsage(), command.getHelp());
+        System.out.printf(
+            "Information about command \"%s\":%nAliases: %s%nDescription: %s%nUsage: %s%n%s%n",
+            command.getPrimaryLabel(), command.getLabels(), command.getDescription(),
+            command.getUsage(), command.getHelp());
       }
     } else {
       System.out.println("Here is a list of all available commands:");
@@ -288,13 +282,15 @@ public class HelpCommand extends CommandCallableAdapter {
       group.walk(this::displayCommands);
     }
   }
-  
+
   private void displayCommands(CommandGroup group) {
     for (CommandCallable command : group.getCommands()) {
-      System.out.printf("%s %s - %s%n", group.getQualifiedName(), command.getPrimaryLabel(), command.getDescription());
+      System.out.printf("%s%s - %s%n",
+          group.isRoot() ? "" : group.getQualifiedName() + " ", command.getPrimaryLabel(),
+          command.getDescription());
     }
   }
-  
+
   public void setGroup(CommandGroup group) {
     this.group = group;
   }
@@ -302,6 +298,8 @@ public class HelpCommand extends CommandCallableAdapter {
 ```
 
 The reason why we needed to set a `CommandGroup` after instantiating `HelpCommand` now becomes apparent: we need it to parse the possible command input that is provided as an argument. And since command input can only be resolved in relation to a root group, we need to inject it here. Unfortunately, we can't pass it to the constructor, because that would make it a cyclic dependency: to create the group, we need a `HelpCommand` and to create a `HelpCommand`, we need the group.
+
+The method `CommandArguments#remaining()` consumes all remaining characters of the arguments and returns them as a String. This is useful if there is only one String argument like in this case. or if all arguments left should be combined.
 
 A `CommandInput` consists of three parts: a `CommandGroup`, a (nullable) `CommandCallable` and whatever is remaining as a String. Therefore, **any input is a valid CommandInput**, because the only thing that is required is a `CommandGroup`, and if no fitting group is found, it will be the root group. In our command, we want to respond differently based on whether the command is known or not, so for example:
 
@@ -321,8 +319,59 @@ The commands are then displayed in the following way:
 
 The qualified group name is the primary name of the group as well as the ones of its parents up to the root. For instance, if we invoked this for a group named `baz` that has the parent group `bar`, which in turn has the parent group `foo`, this would return "foo bar baz". This is in contrast to `CommandGroup#getPrimaryName()`, which only considers the current group and not its parents. In the previous example, that method would just return "baz".
 
-Since we don't have any nested groups below the root layer, we technically don't need to use that method, but should we decide to add more deeply nested groups, we would not need to adjust this code.
+We only use the qualified group name if the group is not a root. Otherwise, since root groups have no names, this would result in an ugly space before the name.
 
+Since we don't have any nested groups below the root layer, we technically don't need to use the `getQualifiedName()` method, but should we decide to add more deeply nested groups, we would not need to adjust this code.
 
+## Wrapping up
 
+When we are done writing all of the commands (again, you can view the entire code [here](../blob/tree/master/examples/simple-cli)), a session with the application might look like this:
 
+```
+Welcome to simple-cli. Type "help" to see a list of all available commands.
+> help
+Here is a list of all available commands:
+
+version - Displays the version of the application
+exit - Exits the application
+help - Displays general help or help for a command
+fun mock - "mocks" the text like the spongebob meme, e.g. "hello world" -> "hELlO WoRLd"
+fun randomise - Randomises the characters in the middle of a word, e.g. "hello world" -> "hlelo wlord"
+fun leetify - Leetifies the given text, e.g. "hello world" -> "h3110 w0r1d"
+util decode - "decodes" the given binary numbers to a string again
+util encode - "encodes" the given ASCII text in binary
+> version
+Current version is: 1.0.0
+> help randomise
+Unknown command. Type just "help" to see a list of commands.
+> help fun randomise
+Information about command "randomise":
+Aliases: [randomise, rand]
+Description: Randomises the characters in the middle of a word, e.g. "hello world" -> "hlelo wlord"
+Usage: randomise/rand <text>
+Type "fun randomise" and append your piece of text!
+> fun rand is this text still readable? I don't know, to be brutally honest.
+is tihs txet sitll rdaeleab? I dno't kown, to be blulraty hseton. 
+> fun mock ah, yes, very interesting indeed
+AH, Yes, vErY iNtErEStinG indEeD
+> fun leetify I'm a hacker and I'm hacking your PC right now
+I'm 4 h4ck3r 4nd I'm h4cking y0ur PC right n0w
+> help util encode
+Information about command "encode":
+Aliases: [encode]
+Description: "encodes" the given ASCII text in binary
+Usage: encode <text>
+Type "util encode" and append your piece of text!
+> util encode does this work?
+011001000110111101100101011100110010000001110100011010000110100101110011001000000111011101101111011100100110101100111111
+> util decode 011001000110111101100101011100110010000001110100011010000110100101110011001000000111011101101111011100100110101100111111
+does this work?
+> hello
+Unknown command. Use "help" for help.
+> help hello
+Unknown command. Type just "help" to see a list of commands.
+> exit
+Goodbye
+
+Process finished with exit code 0
+```
