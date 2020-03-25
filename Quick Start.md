@@ -4,7 +4,7 @@ As explained in the [project structure](Structure), you can write commands in tw
 
 # Core Commands
 
-[Core Framework Guide]()
+[Core Framework Guide](Core_Framework_Guide)
 
 To write commands using the core framework, your classes must implement the `CommandCallable` interface. In most cases, it is convenient to extend the `CommandCallableAdapter` class, as it already implements the various getter methods of `CommandCallable`.
 
@@ -127,7 +127,7 @@ public class GreetCommand {
 To create a `CommandGroup`, an extra step is required, since we now need to use the compile API explicitely:
 
 ```java
-CommandBindings bindings = ProvidedBindings.createBuilder().build() // std lib (provided) bindings
+CommandBindings bindings = ProvidedBindings.get(); // std lib (provided) bindings
 CommandCompiler compiler = MethodHandleCompiler.withBindings(bindings); 
 CommandGroup root = ImmutableGroup.builder()
     .add(new GreetCommand())
@@ -148,7 +148,7 @@ public class Main {
   private static CommandDispatcher dispatcher;
 
   public static void main(String[] args) {
-    CommandBindings bindings = ProvidedBindings.createBuilder().build() // std lib (provided) bindings
+    CommandBindings bindings = ProvidedBindings.get(); // std lib (provided) bindings
     CommandCompiler compiler = MethodHandleCompiler.withBindings(bindings);
     CommandGroup root = ImmutableGroup.builder()
         .add(new GreetCommand())
