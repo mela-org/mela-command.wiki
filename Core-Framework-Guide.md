@@ -154,7 +154,7 @@ When you type this code into an IDE, you might notice that the `add(...)` method
 
 This is because `ImmutableGroupBuilder` allows the usage of a `CommandCompiler`. `CommandCompiler`s transform generic `Object`s to `CommandCallable`s. This is utilised by the bind framework: there, the commands we add need not implement `CommandCallable` and are instead compiled to `CommandCallable`s. As we only use the core framework in this guide and we implement `CommandCallable` directly, no transformation is required. The `build()` method internally calls `compile(new IdentityCompiler())` though, which does no more than checking whether the objects we added as commands are instances of `CommandCallable`.
 
-**Important: Before calling `build()` or `compile(...)`, you should go back to the root group (as shown in the snippet), because those methods the current group of the builder to be the root group. If you do not do that, you won't get the root group as a result.**
+**Important: Before calling `build()` or `compile(...)`, you should go back to the root group (as shown in the snippet), because those methods assume the current group of the builder to be the root group. If you do not do that, you won't get the root group as a result.**
 
 ## Dispatching
 
