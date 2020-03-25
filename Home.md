@@ -20,7 +20,7 @@ Start reading about the project here or see the sidebar for reference.
 
 [Project Structure](Structure)
 
-[Core Framework Guide](Core_Framework_Guide)
+[Core Framework Guide](Core-Framework-Guide)
 
 [Bind Framework Guide]()
 
