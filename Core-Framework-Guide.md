@@ -208,7 +208,7 @@ Returning to our application, we now need to write a bunch of commands and I am 
 
 None of the commands takes complex arguments that require a lot of parsing. This is intentional, because the core framework API is made precisely for such simple requirements.
 
-We're not going to write all of the commands in this guide, because many are very trivial. You can find the complete application [here](../blob/tree/master/examples/simple-cli).
+We're not going to write all of the commands in this guide, because many are very trivial. You can find the complete application [here](../tree/master/examples/simple-cli).
 
 Instead, let's pick the "leetify" command as an example of the trivial commands and the "help" command because it's implementation is significantly different from the others.
 
@@ -325,7 +325,7 @@ Since we don't have any nested groups below the root layer, we technically don't
 
 ## Wrapping up
 
-When we are done writing all of the commands (again, you can view the entire code [here](../blob/tree/master/examples/simple-cli)), a session with the application might look like this:
+When we are done writing all of the commands (again, you can view the entire code [here](../tree/master/examples/simple-cli)), a session with the application might look like this:
 
 ```
 Welcome to simple-cli. Type "help" to see a list of all available commands.
