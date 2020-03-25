@@ -4,7 +4,7 @@
 
 - [Setup](Setup)
 - [Quick Start](Quick_Start)
-- [Core Framework Guide](Core_Framework_Guide)
+- [Core Framework Guide](Core-Framework-Guide)
 - [Bind Framework Guide]()
 - [Guice Guide]()
 
