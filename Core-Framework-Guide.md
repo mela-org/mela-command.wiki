@@ -53,7 +53,7 @@ public class VersionCommand extends CommandCallableAdapter {
 
 Let's walk through the super constructor call there.
 
-- `Arrays.asList("version", "v")` denotes the *labels* of the command, i.e. what someone has to type in order to execute it. The parameter takes any `Iterable<String>`, but note that duplicate labels are erased. It is even possible to provide an empty Iterable, which will result in the command being available as a default command for a group. That typically means that it will be called if the input cannot be resolved to any other command.
+- `ImmutableList.of("version", "v")` denotes the *labels* of the command, i.e. what someone has to type in order to execute it. The parameter takes any `Iterable<String>`, but note that duplicate labels are erased. It is even possible to provide an empty Iterable, which will result in the command being available as a default command for a group. That typically means that it will be called if the input cannot be resolved to any other command. `ImmutableList` comes from [Guava](https://github.com/google/guava), which is a transitive dependency of *mela-command*.
 
 - `"Displays the version of the application"` is the description String. It should contain a short one-ish-sentence description of the command, but may also be `null` if not required.
 
