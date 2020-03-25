@@ -240,7 +240,7 @@ public class LeetifyCommand extends CommandCallableAdapter {
 }
 ```
 
-`CommandArguments#hasNext()` returns true if there are still arguments left. This does not include whitespace, because whitespace is trimmed at the beginning and after every major argument consumption, i.e. after calling `CommandArguments#nextString()` or something similar. In contrast to that, `CommandArguments#next()` does not skip whitespace. In  our case, this means that the String is echoed exactly the way it was put in, except that the leet characters are replaced.
+`CommandArguments#hasNext()` returns true if there are still arguments left. The raw arguments are trimmed at creation time of `CommandArguments` and after calling any method that consumes an entire String, such as `nextString()` or `nextScope()`. In contrast to that, `CommandArguments#next()` does not skip leading whitespace. In  our case, this means that the String is echoed exactly the way it was put in, except that the leet characters are replaced.
 
 It's useful to know about the behaviour of `CommandArguments`. You can read more about it [here]().
 
