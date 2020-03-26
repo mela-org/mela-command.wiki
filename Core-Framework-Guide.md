@@ -156,6 +156,8 @@ This is because `ImmutableGroupBuilder` allows the usage of a `CommandCompiler`.
 
 **Important: Before calling `build()` or `compile(...)`, you should go back to the root group (as shown in the snippet), because those methods assume the current group of the builder to be the root group. If you do not do that, you won't get the root group as a result.**
 
+Groups can also be merged. This is useful if you have some sort of modular plugin system, where multiple parts contribute to the available commands. You can merge root groups via `ImmutableGroup.merge(CommandGroup...)`.
+
 ## Dispatching
 
 Now we can create a `CommandDispatcher`:
