@@ -185,17 +185,11 @@ public class PathMapper implements ArgumentMapper<Path> {
     if (arguments.hasNext()) {
       try {
         return workingDirectory
-
             .resolve(Paths.get(arguments.nextString()))
-
             .toAbsolutePath()
-
             .normalize();
-
       } catch (InvalidPathException e) {
-
         throw new MappingProcessException("Provided argument is not a valid path", e);
-
       }
     } else {
       return workingDirectory;
@@ -269,15 +263,10 @@ public class FileOpenCommand extends CommandCallableAdapter {
 // bind framework command
 @Command(
     labels = {"show", "read"},
-
     desc = "Displays the content of a file in plain text",
-
     help = "The provided path must be a file, not a directory.",
-
     usage = "file [show|read] <file>"
-
 )
-
 public void show(Path file) throws IOException {
   if (Files.notExists(file)) {
     System.out.println("Invalid argument: file must exist");
@@ -288,7 +277,6 @@ public void show(Path file) throws IOException {
     return;
   }
   Files.readAllLines(file).forEach(System.out::println);
-
 }
 ```
 
@@ -322,7 +310,6 @@ public class PathValidator<T extends Annotation> extends MappingInterceptorAdapt
     if (process.isSet() && process.getValue() != null) {
       if (!predicate.test((Path) process.getValue())) {
         throw new ArgumentValidationException("Invalid path; " + errorMessage);
-
       }
     }
   }
@@ -386,17 +373,11 @@ CommandBindings fileExplorerBindings = CommandBindings.builder()
     .bindMapper(Path.class, new PathMapper())
     .bindMappingInterceptor(Existent.class,
         new PathValidator<>(Files::exists, "Path must exist"))
-
     .bindMappingInterceptor(NonExistent.class,
-
         new PathValidator<>(Files::notExists, "Path must not exist"))
-
     .bindMappingInterceptor(File.class,
-
         new PathValidator<>(Files::isRegularFile, "Path must point to a file"))
-
     .bindMappingInterceptor(Directory.class,
-
         new PathValidator<>(Files::isDirectory, "Path must point to a directory"))
     .build();
 ```
@@ -408,19 +389,12 @@ Now, the `file show` command looks like this:
 ```java
 @Command(
     labels = {"show", "read"},
-
     desc = "Displays the content of a file in plain text",
-
     help = "The provided path must be a file, not a directory.",
-
     usage = "file [show|read] <file>"
-
 )
-
 public void show(@Existent @File Path file) throws IOException {
-
   Files.readAllLines(file).forEach(System.out::println);
-
 }
 ```
 
@@ -454,37 +428,21 @@ The message before the colon is the only thing that differs between exception ty
 CommandBindings fileExplorerBindings = CommandBindings.builder()
     .bindMapper(Path.class, new PathMapper())
     .bindMappingInterceptor(Existent.class,
-
       new PathValidator<>(Files::exists, "Path must exist"))
-
     .bindMappingInterceptor(NonExistent.class,
-
       new PathValidator<>(Files::notExists, "Path must not exist"))
-
     .bindMappingInterceptor(File.class,
-
       new PathValidator<>(Files::isRegularFile, "Path must point to a file"))
-
     .bindMappingInterceptor(Directory.class,
-
       new PathValidator<>(Files::isDirectory, "Path must point to a directory"))
-
     .bindHandler(AccessDeniedException.class,
-
       new PrintExceptionHandler<>("Access denied"))
-
     .bindHandler(MappingProcessException.class,
-
       new PrintExceptionHandler<>("Invalid argument"))
-
     .bindHandler(ArgumentException.class,
-
       new PrintExceptionHandler<>("Wrong number of arguments provided"))
-
     .bindHandler(IOException.class,
-
       new PrintExceptionHandler<>("An I/O problem occurred"))
-
     .build();
 ```
 
@@ -520,7 +478,6 @@ public class FileCommands {
     if (content != null) {
       edit(path, content);
     }
-
   }
 
   @Command(
@@ -585,7 +542,6 @@ public class FileCommands {
     Files.move(source, target);
     System.out.printf("Moved %s to %s%n", source, target);
   }
-
 }
 ```
 
