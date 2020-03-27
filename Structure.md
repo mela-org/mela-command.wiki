@@ -14,7 +14,7 @@ The project consists of multiple parts and user interfaces.
 
 ## Core
 
-[Core Framework Guide](Core_Framework_Guide)
+[Core Framework Guide](Core-Framework-Guide)
 
 The core framework is part of every *mela-command* project. It provides the basic interfaces and structures for any extension and further implementation and all other modules depend on it, but it can also be used directly.
 
@@ -34,7 +34,7 @@ It is simpler and more lightweight than the bind framework, because no additiona
 
 ## Bind
 
-[Bind Framework Guide]()
+[Bind Framework Guide](Bind-Framework-Guide)
 
 The bind framework lets you write commands in a different way. It is aspect-oriented, meaning that command execution is divided into different aspects that all work independent of each other.
 

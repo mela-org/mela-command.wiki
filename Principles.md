@@ -12,13 +12,13 @@ Every class provided by *mela-command* is immutable and users are encouraged to 
 
 - **Small APIs**. Yes, technically, immutable classes can have big and bloated APIs as well, but removing all mutators certainly shrinks their size. This goes hand in hand with the third principle.
 
-Actually, the first sentence is not entirely true: there are two classes in mela that are not immutable, `CommandArguments` and `CommandContext`. 
+Actually, the first sentence is not entirely true: there are three classes in mela that are not immutable, `CommandArguments`, `MappingProcess`, `CommandContext`. 
 
-The reason for their mutability is that they are both *defined by* this property. 
+The reason for their mutability is that they are all *defined by* this property. 
 
 The purpose of a `CommandContext` is to be expanded over the course of the command execution chain to make additional information available.
 
-`CommandArguments` on the other hand is a class that only works through consumption. Each mapper consumes arguments - when none are left, everything went right. Implementing this as an immutable class that only ever captures one state of the arguments would be possible but would also make everything more complicated than it needs to be.
+`CommandArguments` on the other hand is a class that only works through consumption. Each mapper consumes arguments - when none are left, everything went right. Implementing this as an immutable class that only ever captures one state of the arguments would be possible but would also make everything more complicated than it needs to be. `MappingProcess` falls in the same category.
 
 ## Simplicity and Concision
 

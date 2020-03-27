@@ -38,7 +38,7 @@ Everything except 3. pollutes our command methods and we want to be able to move
 
 The bind framework is a precise implementation of the solution described above. In an [aspect-oriented way](https://en.wikipedia.org/wiki/Aspect-oriented_programming), command methods only contain the logic and every other stage is moved to reusable classes and interfaces that are handled by the framework through [Inversion of Control](https://en.wikipedia.org/wiki/Inversion_of_control).
 
-[Bind Framework Guide]()
+[Bind Framework Guide](Bind-Framework-Guide)
 
 ## Why not any of the other frameworks?
 

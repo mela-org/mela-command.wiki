@@ -22,7 +22,7 @@ Start reading about the project here or see the sidebar for reference.
 
 [Core Framework Guide](Core-Framework-Guide)
 
-[Bind Framework Guide]()
+[Bind Framework Guide](Bind-Framework-Guide)
 
 [Bind Framework Standard Library Documentation]()
 

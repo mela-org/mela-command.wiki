@@ -4,7 +4,7 @@ As explained in the [project structure](Structure), you can write commands in tw
 
 # Core Commands
 
-[Core Framework Guide](Core_Framework_Guide)
+[Core Framework Guide](Core-Framework-Guide)
 
 To write commands using the core framework, your classes must implement the `CommandCallable` interface. In most cases, it is convenient to extend the `CommandCallableAdapter` class, as it already implements the various getter methods of `CommandCallable`.
 
@@ -97,7 +97,7 @@ Result: false
 
 # Bind Commands
 
-[Bind Framework Guide]()
+[Bind Framework Guide](Bind-Framework-Guide)
 
 As a quick start for the bind framework and its standard library, let's create an equivalent of the quick start above.
 
