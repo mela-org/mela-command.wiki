@@ -2,6 +2,26 @@ The bind framework is the other big part of *mela-command* and probably the reas
 
 Just like in the core framework guide, we're going to write a small CLI application, this time a more complex one: a little file explorer and manager.
 
+1. [Prerequisites](#Prerequisites)
+
+2. [Commands](#Commands)
+
+3. [Example CLI Commands](#Example-CLI-Commands)
+
+4. [CLI Command Loop](#CLI-Command-Loop)
+
+5. [Bindings](#Bindings)
+
+6. [Group Compiling](#Group_Compiling)
+
+7. [Mappers](#Mappers)
+
+8. [Interceptors](#Interceptors)
+
+9. [Exception Handling](#Exception_Handling)
+
+10. [Example Commands Implementation](#Example-Commands-Implementation)
+
 ## Prerequisites
 
 It is assumed you know the basics of *mela-command*, i.e. the core framework. Everything that is already explained in the [core framework guide](Core-Framework-Guide) will not be repeated here.
@@ -233,14 +253,14 @@ public class FileOpenCommand extends CommandCallableAdapter {
         "file [show|read] <file>"
     );
   }
-  
+
   @Override
   public void call(CommandArguments arguments, CommandContext context) {
     if (arguments.hasNext()) {
       Path workingDirectory = context.get(Path.class, "working")
-          .orElseThrow(AssertionError::new);
+          .orElseThrow(AssertionError::new);
       Path file = workingDirectory
-          .resolve(Paths.get(arguments.nextString()))
+          .resolve(Paths.get(arguments.nextString()))
           .toAbsolutePath()
           .normalize();
       if (File.notExists(file)) {
@@ -544,5 +564,3 @@ public class FileCommands {
   }
 }
 ```
-
-

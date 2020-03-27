@@ -24,6 +24,8 @@ For this purpose, let's write a simple CLI application that has a few fun comman
 
 ## Prerequisites
 
+Basic-intermediate Java knowledge is assumed.
+
 To try along with this code, you need to include `mela-command-core` in your project. For Gradle/Maven setup, see [here](Setup).
 
 ## Commands
