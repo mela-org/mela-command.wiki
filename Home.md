@@ -10,7 +10,7 @@ Start reading about the project here or see the sidebar for reference.
 
 ## What Do I Need To Know?
 
-Although *mela-command* is very simple, basic to intermediate Java knowledge is required to fully grasp it. This includes, 
+Although *mela-command* is very simple, basic to intermediate Java knowledge is required to fully grasp it. This includes a good understanding of object-oriented programming (classes, objects, interfaces).
 
 ## Getting Started
 
