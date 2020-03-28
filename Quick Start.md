@@ -48,7 +48,7 @@ CommandDispatcher dispatcher = DefaultDispatcher.create(root);
 
 Now you can dispatch commands using `dispatcher.dispatch(String, CommandContext)`. The command context holds any data related to the context in which the command was executed, e.g. who executed it, where it was executed etc. In our case, there is no relevant information to provide for that matter, so we can just dispatch commands with an empty context. 
 
-The `dispatch` method returns true if a command matching the input could be found and false if not. If it doesn't find a fitting command, it does not fail otherwise.
+The `dispatch` method throws an `UnknownCommandException` if the input could not be resolved to a command.
 
 This is our final programme:
 
@@ -74,8 +74,11 @@ public class Main {
 
   private static void dispatch(String input) {
     System.out.printf("Dispatching \"%s\"...%n", input);
-    boolean result = dispatcher.dispatch(input, CommandContext.create());
-    System.out.printf("Result: %b%n%n", result);      
+    try {
+      dispatcher.dispatch(input, CommandContext.create());
+    } catch (UnknownCommandException e) {
+      System.out.println("Unknown command.")
+    }    
   }
 }
 ```
@@ -85,14 +88,12 @@ Output:
 ```java
 Dispatching "g    user    "...
 Hello, user.
-Result: true
 
 Dispatching "grEEt"...
 Hello, world.
-Result: true
 
 Dispatching "freet mela"...
-Result: false
+Unknown command.
 ```
 
 # Bind Commands
@@ -164,8 +165,11 @@ public class Main {
 
   private static void dispatch(String input) {
     System.out.printf("Dispatching \"%s\"...%n", input);
-    boolean result = dispatcher.dispatch(input, CommandContext.create());
-    System.out.printf("Result: %b%n%n", result);
+    try {
+      dispatcher.dispatch(input, CommandContext.create());
+    } catch (UnknownCommandException e) {
+      System.out.println("Unknown command.")
+    }
   }
 }
 ```
@@ -175,12 +179,10 @@ Output:
 ```
 Dispatching "g    user    "...
 Hello, user.
-Result: true
 
 Dispatching "grEEt"...
 Hello, world.
-Result: true
 
 Dispatching "freet mela"...
-Result: false
+Unknown command.
 ```

@@ -269,21 +269,18 @@ public class HelpCommand extends CommandCallableAdapter {
 
   @Override
   public void call(@Nonnull CommandArguments arguments, @Nonnull CommandContext context) {
-    if (arguments.hasNext()) {
-      CommandInput helpInput = CommandInput.parse(group, arguments.remaining());
-      CommandCallable command = helpInput.getCommand();
-      if (command == null) {
-        System.out.println("Unknown command. Type just \"help\" to see a list of commands.");
-      } else {
-        System.out.printf(
-            "Information about command \"%s\":%nAliases: %s%nDescription: %s%nUsage: %s%n%s%n",
-            command.getPrimaryLabel(), command.getLabels(), command.getDescription(),
-            command.getUsage(), command.getHelp());
-      }
-    } else {
-      System.out.println("Here is a list of all available commands:");
-      System.out.println();
+    CommandInput helpInput = CommandInput.parse(group, arguments.remaining());
+    CommandCallable command = helpInput.getCommand();
+    if (command == null) {
+      CommandGroup group = input.getGroup();
+      System.out.print("Here is a list of all available commands");
+      System.out.println(group.isRoot() ? ":" : " in group " + group.getQualifiedName() + ":");
       group.walk(this::displayCommands);
+    } else {
+      System.out.printf(
+          "Information about command \"%s\":%nAliases: %s%nDescription: %s%nUsage: %s%n%s%n",
+          command.getPrimaryLabel(), command.getLabels(), command.getDescription(),
+          command.getUsage(), command.getHelp());
     }
   }
 
@@ -298,24 +295,23 @@ public class HelpCommand extends CommandCallableAdapter {
   public void setGroup(CommandGroup group) {
     this.group = group;
   }
+
 }
 ```
 
 The reason why we needed to set a `CommandGroup` after instantiating `HelpCommand` now becomes apparent: we need it to parse the possible command input that is provided as an argument. And since command input can only be resolved in relation to a root group, we need to inject it here. Unfortunately, we can't pass it to the constructor, because that would make it a cyclic dependency: to create the group, we need a `HelpCommand` and to create a `HelpCommand`, we need the group.
 
-The method `CommandArguments#remaining()` consumes all remaining characters of the arguments and returns them as a String. This is useful if there is only one String argument like in this case. or if all arguments left should be combined.
+The method `CommandArguments#remaining()` consumes all remaining characters of the arguments and returns them as a String. This is useful if there is only one String argument like in this case. or if all arguments left should be combined. It returns the empty String if no arguments are left.
 
 A `CommandInput` consists of three parts: a `CommandGroup`, a (nullable) `CommandCallable` and whatever is remaining as a String. Therefore, **any input is a valid CommandInput**, because the only thing that is required is a `CommandGroup`, and if no fitting group is found, it will be the root group. In our command, we want to respond differently based on whether the command is known or not, so for example:
 
-- `help util` would result in a `CommandInput` with the util group as the group component, no `CommandCallable` and an empty `remaining` String - therefore, we would be shown "unknown command"
+- `help util` would result in a `CommandInput` with the util group as the group component, no `CommandCallable` and an empty `remaining` String - therefore, we would be shown all the commands in the util group.
 
 - `help util encode foo bar` would result in  a `CommandInput` with the util group as the group component, the encode command as the `CommandCallable` component and a `remaining` String "foo bar" - therefore, we would be shown help for the decode command
 
-- `help what ever this is` would result in a `CommandInput` with the root group as the group component, no `CommandCallable` and a `remaining` String "what ever this is" - therefore, we would also be shown "unknown command"
+- `help what ever this is` would result in a `CommandInput` with the root group as the group component, no `CommandCallable` and a `remaining` String "what ever this is" - therefore, we would be shown all the commands in the root group and its children.
 
-If no arguments are provided at all, a list of commands is compiled.
-
-As you can see, this is done using the `CommandGroup#walk(Consumer)` method. This method recurses through this group and its children and their children and so on depth-first. For each group, the given consumer is called. This allows us to make a flat list of commands by displaying the commands of each group (`displayCommands(CommandGroup)`). 
+As you can see, showing all the commands in a group is done using the `CommandGroup#walk(Consumer)` method. This method recurses through this group and its children and their children and so on depth-first. For each group, the given consumer is called. This allows us to make a flat list of commands by displaying the commands of each group (`displayCommands(CommandGroup)`). 
 
 The commands are then displayed in the following way:
 
@@ -373,7 +369,16 @@ does this work?
 > hello
 Unknown command. Use "help" for help.
 > help hello
-Unknown command. Type just "help" to see a list of commands.
+Here is a list of all available commands:
+
+version - Displays the version of the application
+exit - Exits the application
+help - Displays general help or help for a command
+fun mock - "mocks" the text like the spongebob meme, e.g. "hello world" -> "hELlO WoRLd"
+fun randomise - Randomises the characters in the middle of a word, e.g. "hello world" -> "hlelo wlord"
+fun leetify - Leetifies the given text, e.g. "hello world" -> "h3110 w0r1d"
+util decode - "decodes" the given binary numbers to a string again
+util encode - "encodes" the given ASCII text in binary
 > exit
 Goodbye
 

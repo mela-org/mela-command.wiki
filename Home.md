@@ -8,6 +8,10 @@ Start reading about the project here or see the sidebar for reference.
 
 **Mela is currently neither stable nor complete nor fully documented!**
 
+## What Do I Need To Know?
+
+Although *mela-command* is very simple, basic to intermediate Java knowledge is required to fully grasp it. This includes, 
+
 ## Getting Started
 
 [Motivation](Motivation)
