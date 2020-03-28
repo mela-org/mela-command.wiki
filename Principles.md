@@ -51,3 +51,15 @@ In short:
 - **Follow the Dependency Inversion Principle**. Use open interfaces rather than implementations to depend your code on. This allows for decoupling.
 
 - **Consider possible variations or different directions of your implementations**. Always try to design your code in a way that any user can fulfill their requirements if they are not met by the standard implementations.
+
+## Common Idioms
+
+There are some common patterns that the entirety of *mela-command* sticks to for consistency:
+
+- **Factory methods**. Objects from the core and bind module are created using static factory methods rather than constructors. Still, some have a package-private constructor to support Guice constructor injection.
+
+- **Exceptions instead of return values**. *mela-command* generally never uses return values to indicate whether something has gone right or wrong. It embraces the usage of exceptions instead
+
+
+
+
