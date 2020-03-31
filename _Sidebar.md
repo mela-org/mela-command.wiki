@@ -6,7 +6,7 @@
 - [Quick Start](Quick_Start)
 - [Core Framework Guide](Core-Framework-Guide)
 - [Bind Framework Guide](Bind-Framework-Guide)
-- [Guice Guide]()
+- [Guice Guide](Guice_Guide)
 
 ### Project
 
