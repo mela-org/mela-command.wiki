@@ -270,7 +270,7 @@ public class HelpCommand extends CommandCallableAdapter {
   @Override
   public void call(@Nonnull CommandArguments arguments, @Nonnull CommandContext context) {
     CommandInput helpInput = CommandInput.parse(group, arguments.remaining());
-    CommandCallable command = helpInput.getCommand();
+    CommandCallable command = helpInput.getCommand().orElse(null);
     if (command == null) {
       CommandGroup group = input.getGroup();
       System.out.print("Here is a list of all available commands");
@@ -279,15 +279,16 @@ public class HelpCommand extends CommandCallableAdapter {
     } else {
       System.out.printf(
           "Information about command \"%s\":%nAliases: %s%nDescription: %s%nUsage: %s%n%s%n",
-          command.getPrimaryLabel(), command.getLabels(), command.getDescription(),
-          command.getUsage(), command.getHelp());
+          command.getPrimaryLabel().orElse("N/A"), command.getLabels().orElse("N/A"), 
+          command.getDescription().orElse("N/A"),
+          command.getUsage().orElse("N/A"), command.getHelp().orElse("N/A"));
     }
   }
 
   private void displayCommands(CommandGroup group) {
     for (CommandCallable command : group.getCommands()) {
       System.out.printf("%s%s - %s%n",
-          group.isRoot() ? "" : group.getQualifiedName() + " ", command.getPrimaryLabel(),
+          group.isRoot() ? "" : group.getQualifiedName() + " ", command.getPrimaryLabel().orElse(""),
           command.getDescription());
     }
   }

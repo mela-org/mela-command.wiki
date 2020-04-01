@@ -2,23 +2,19 @@
 
 Mela has a few core principles that guide its code structure and implementation. Of course, an entire framework can't ever be really perfect; feedback, criticism and suggestions are therefore always welcome.
 
-## Immutability
+## Ahead of Time Computation
 
-Every class provided by *mela-command* is immutable and users are encouraged to adapt to this principle as well. It ensures multiple things:
+*mela-command* is generally very *static* in its nature. This does not conflict with the ideas of the bind framework - it's still able to adapt to your declarations and bindings. However the idea is that *mela-command* behaves in a deterministic way. The moment you start your application, the way *mela-command* will process your commands, groups and so on is set in stone. Additionally, all of the required setup is done in the beginning and before you use any affected component. 
 
-- **Thread safety**. Immutable classes are inherently thread safe and can thus be shared and used among threads without synchronisation.
+In other words, things are not decided at runtime when commands can be dispatched, but always before. Validation of your command registrations is done at the start and not when your application has already been running for hours or days. Groups are immutable after creation. All of this makes the framework very solid and robust, similar to Guice.
 
-- **Predictability**. Unpredictable behaviour due to state mutating user interaction is eliminated. E.g. issues that used to  originate in accidentally or unknowingly modifying a returned collection no longer occur.
+In short:
 
-- **Small APIs**. Yes, technically, immutable classes can have big and bloated APIs as well, but removing all mutators certainly shrinks their size. This goes hand in hand with the third principle.
+- **Think ahead of time**. Avoid runtime registries and mutable objects (except for certain types of messages). Ensure that the important setup and initial computation is done before anything is actually up and running.
 
-Actually, the first sentence is not entirely true: there are three classes in mela that are not immutable, `CommandArguments`, `MappingProcess`, `CommandContext`. 
+- **Validate as much as possible**. Check all conditions that can be checked ahead of time and throw initialisation errors if something is not right. This enables quick fixes and precise error descriptions.
 
-The reason for their mutability is that they are all *defined by* this property. 
-
-The purpose of a `CommandContext` is to be expanded over the course of the command execution chain to make additional information available.
-
-`CommandArguments` on the other hand is a class that only works through consumption. Each mapper consumes arguments - when none are left, everything went right. Implementing this as an immutable class that only ever captures one state of the arguments would be possible but would also make everything more complicated than it needs to be. `MappingProcess` falls in the same category.
+- **Encourage Guice integration**. Do not force users to use Guice, but since this principle fits the dependency injection framework so well, you should make Guice components available if applicable.
 
 ## Simplicity and Concision
 
@@ -56,10 +52,10 @@ In short:
 
 There are some common patterns that the entirety of *mela-command* sticks to for consistency:
 
-- **Factory methods**. Objects from the core and bind module are created using static factory methods rather than constructors. Still, some have a package-private constructor to support Guice constructor injection.
+- **Immutable instead of mutable classes**. Most of the classes provided by *mela-command* are immutable. That ensures thread safety, predictability and smaller APIs.
 
-- **Exceptions instead of return values**. *mela-command* generally never uses return values to indicate whether something has gone right or wrong. It embraces the usage of exceptions instead
+- **Factory methods instead of constructors**. Objects from the core and bind module are created using static factory methods rather than constructors. This adds a useful layer to the creation of objects.
 
+- **Exceptions instead of 'status' return values**. *mela-command* generally never uses return values to indicate whether something has gone right or wrong. It embraces the usage of exceptions instead
 
-
-
+- **Optionals instead of nullable return values**. In cases where a value may not be present, *mela-command* returns empty `Optional`s rather than `null`.
